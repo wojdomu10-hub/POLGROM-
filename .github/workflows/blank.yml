@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klan POLGROM</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Orbitron", sans-serif;
+    background-color: #000;
+    color: #0f0;
+    text-align: center;
+    overflow-x: hidden;
+  }
+  header {
+    background: linear-gradient(90deg, #020 0%, #030 100%);
+    padding: 20px 0;
+    box-shadow: 0 0 15px #0f0;
+  }
+  h1 {
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 5px #0f0; }
+    to { text-shadow: 0 0 20px #0f0; }
+  }
+  section {
+    padding: 60px 20px;
+    border-bottom: 1px solid #030;
+  }
+  h2 {
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  p {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    line-height: 1.6em;
+  }
+  .discord-btn {
+    background-color: #0f0;
+    color: #000;
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #0f0;
+  }
+  .discord-btn:hover {
+    background-color: #090;
+    box-shadow: 0 0 20px #0f0;
+  }
+  footer {
+    padding: 20px;
+    font-size: 0.9em;
+    background: #010;
+    border-top: 1px solid #030;
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s;
+  }
+  .visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🇵🇱 KLAN POLGROM 🇵🇱</h1>
+  <p>Jednostka Szybkiego Reagowania i Administracja POLGROM</p>
+</header>
+
+<section id="o-nas" class="fade-in">
+  <h2>O nas</h2>
+  <p>Polska Grupa Operacyjno-Rozpoznawcza — POLGROM to elitarna formacja graczy, gramy w gre War Tycoon na Roblox.Działamy w strukturze wojskowej, z jasno określoną hierarchią i dyscypliną.</p>
+</section>
+
+<section id="jednostki" class="fade-in">
+  <h2>Jednostki</h2>
+  <p>Nasze struktury obejmują:</p>
+  <ul style="list-style:none; padding:0;">
+    <li>🪖 Jednostka Szybkiego Reagowania (JSR)</li>
+    <li>⚙️ Jednostka Techniczna i Modelatorzy</li>
+    <li>🛰️ Jednostka Rozpoznania</li>
+    <li>🔥 Jednostka Operacyjna</li>
+  </ul>
+</section>
+
+<section id="administracja" class="fade-in">
+  <h2>Administracja</h2>
+  <p>Dowództwo i administracja POLGROM to zespół odpowiedzialny za utrzymanie porządku, rozwój jednostek oraz koordynację działań na serwerze.</p>
+</section>
+
+<section id="rekrutacja" class="fade-in">
+  <h2>Rekrutacja</h2>
+  <p>Dołącz do naszych szeregów! Szukamy osób z dyscypliną, lojalnością i chęcią działania w zespole.</p>
+  <a class="discord-btn" href="https://discord.gg/HCekUP2yb" target="_blank">💬 Dołącz do Discorda</a>
+</section>
+
+<section id="kontakt" class="fade-in">
+  <h2>Kontakt</h2>
+  <p>Masz pytania? Skontaktuj się z administracją bezpośrednio przez Discord.</p>
+</section>
+
+<footer>
+  <p>© 2025 Klan POLGROM — Wszystkie prawa zastrzeżone.</p>
+</footer>
+
+<script>
+  // Efekt fade-in przy przewijaniu
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  });
+  faders.forEach(fade => observer.observe(fade));
+</script>
+
+</body>
+</html># This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
